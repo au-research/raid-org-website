@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, date, type, author, tags, heroImage, heroImageAlt } = entry.data;
+const { title, date, type, author, tags, heroImage, heroImageAlt, heroCaption } = entry.data;
 const location = type === "event" ? entry.data.location : null;
 const eventDate = type === "event" ? entry.data.eventDate : null;
 const { Content } = await entry.render();
@@ -35,11 +35,18 @@ const formattedDate = date.toLocaleDateString("en-AU", {
 
     {
       heroImage && (
-        <Image
-          src={heroImage}
-          alt={heroImageAlt ?? ""}
-          class="w-full h-56 object-cover rounded mt-8"
-        />
+        <figure class="mt-8">
+          <Image
+            src={heroImage}
+            alt={heroImageAlt ?? ""}
+            class="w-full h-56 sm:h-80 object-cover object-[50%_25%] rounded"
+          />
+          {heroCaption && (
+            <figcaption class="mt-2 text-sm text-gray-500 italic">
+              {heroCaption}
+            </figcaption>
+          )}
+        </figure>
       )
     }
 
@@ -86,8 +93,57 @@ const formattedDate = date.toLocaleDateString("en-AU", {
 
     <hr class="my-8 border-raidGray" />
 
-    <div class="prose prose-a:text-raidTextPrimaryDark prose-a:underline max-w-none">
+    <div class="post-prose prose sm:prose-lg prose-a:text-raidTextPrimaryDark prose-a:underline prose-headings:text-raidTextPrimaryDark max-w-none">
       <Content />
     </div>
   </div>
 </Layout>
+
+<style is:global>
+  /* Long-form posts: readable headings and spacing */
+  .post-prose h2 {
+    margin-top: 2.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid #e7e6ea;
+  }
+
+  /* Inline images: ![alt](./img.jpg) followed on the next line by *caption* */
+  .post-prose p > img {
+    display: block;
+    max-width: 100%;
+    max-height: 34rem;
+    width: auto;
+    height: auto;
+    margin: 2rem auto 0;
+    border-radius: 0.375rem;
+  }
+  .post-prose p > img + em {
+    display: block;
+    max-width: 40rem;
+    margin: 0.75rem auto 2rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #6b7280;
+    text-align: center;
+  }
+
+  /* Lists with a title line and description (e.g. conference sessions) */
+  .post-prose ul:has(> li > p + p) {
+    list-style: none;
+    padding-left: 0;
+  }
+  .post-prose ul:has(> li > p + p) > li {
+    padding: 0.25rem 0 0.25rem 1rem;
+    margin: 1.25rem 0;
+    border-left: 3px solid #87b5cf;
+  }
+  .post-prose ul:has(> li > p + p) > li > p:first-child {
+    font-weight: 600;
+    margin: 0;
+  }
+  .post-prose ul:has(> li > p + p) > li > p + p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    color: #4b5563;
+  }
+</style>

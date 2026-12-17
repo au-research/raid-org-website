@@ -38,6 +38,7 @@ For images shared across multiple posts, place them in `src/content/news-events/
 | `tags`         | No       | string list  | e.g. `["api", "update"]`                                                                       |
 | `heroImage`    | No       | image path   | e.g. `"./hero.webp"` — must be co-located in the post folder                                  |
 | `heroImageAlt` | No*      | string       | Alt text for the hero image — required if `heroImage` is set; use `""` only for decorative images |
+| `heroCaption`  | No       | string       | Caption shown under the hero image, e.g. a photo description or credit                         |
 | `draft`        | No       | boolean      | Set to `true` to hide from the site                                                            |
 
 ## Event fields
@@ -106,6 +107,33 @@ Full event details shown on the individual post page.
 
 [Register here](https://example.com)
 ```
+
+---
+
+## Long posts with images
+
+For long, image-rich posts, use `##` headings to break up sections. Each `##` heading gets a divider line.
+
+**Inline image with a caption:** put the image and an italic caption on consecutive lines, with no blank line between them. The caption displays centred under the image.
+
+```md
+![Alt text describing the image](./group-photo.jpg)
+*Caption shown under the image. Credit the people or the source here.*
+```
+
+**Titled list items (for example conference sessions):** indent a description paragraph under each bullet, with a blank line between. The bullet title shows in bold with a coloured left border, and the description shows in smaller grey text.
+
+```md
+- [Session title](https://example.com) by Jane Smith (Example University)
+
+  One or two sentences describing the session.
+```
+
+Tips:
+
+- Images are optimised to WebP automatically, so you can drop in JPG or PNG files.
+- Very tall images are capped in height so they do not dominate the page.
+- Write alt text and captions separately: alt text describes what is visible, the caption adds context.
 
 ---
 
