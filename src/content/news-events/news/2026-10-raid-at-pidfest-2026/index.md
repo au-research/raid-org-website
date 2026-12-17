@@ -1,6 +1,6 @@
 ---
 title: "On the RAiDar: Research Activity Identifier (RAiD) at PIDfest 2026"
-date: "2026-12-17"
+date: "2026-10-29"
 type: "news"
 summary: "RAiD featured in sessions across PIDfest 2026 in Leiden, from pilot updates in Canada, the Netherlands and the US to the new RAiD Operating Alliance."
 tags: ["PIDfest", "community", "international"]
